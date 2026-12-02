@@ -408,3 +408,42 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   .sheet-front, .sheet-back, .pencil { transition: none !important; }
 }
+
+
+/* Movimiento único de la hoja: evita que la flotación automática compita con el hover. */
+@media (hover: hover) and (pointer: fine) {
+  .sheet-front {
+    animation: none !important;
+    translate: 0 0;
+    transform: rotate(-7deg);
+    transition: transform 850ms cubic-bezier(.22,.75,.25,1), box-shadow 850ms cubic-bezier(.22,.75,.25,1);
+    will-change: transform, box-shadow;
+  }
+  .hero-art:hover .sheet-front {
+    transform: translate3d(-5px,-16px,0) rotate(-3deg) scale(1.035);
+    box-shadow: 0 32px 54px rgba(37,48,57,.19);
+  }
+  .sheet-back {
+    animation: none !important;
+    translate: 0 0;
+    transition: translate 850ms cubic-bezier(.22,.75,.25,1);
+  }
+  .hero-art:hover .sheet-back { translate: 7px -4px; }
+  .pencil {
+    animation: none !important;
+    rotate: 0deg;
+    transition: rotate 850ms cubic-bezier(.22,.75,.25,1);
+  }
+  .hero-art:hover .pencil { rotate: 2deg; }
+}
+@media (hover: none), (pointer: coarse) {
+  .sheet-front { animation: none !important; }
+  .sheet-back { animation: none !important; }
+  .pencil { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-front, .sheet-back, .pencil {
+    animation: none !important;
+    transition: none !important;
+  }
+}
