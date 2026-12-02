@@ -298,3 +298,16 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
     animation: none !important;
   }
 }
+
+
+/* Vista previa de redes: elementos visuales, todavía sin perfiles oficiales. */
+.social-preview { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.social-preview-label { width: 100%; color: #a07845; font-size: 7px; font-weight: 700; letter-spacing: .13em; }
+.social-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid #d9e1e3; border-radius: 20px; color: #53636c; background: rgba(255,255,255,.58); font-size: 9px; letter-spacing: 0; }
+.social-chip b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; color: #fff; font: 700 11px Arial, sans-serif; }
+.social-instagram { background: #b66d80; }
+.social-facebook { background: #47718e; }
+.social-tiktok { background: #34414b; }
+@media (max-width: 640px) {
+  .social-preview { width: 100%; order: 4; }
+}
