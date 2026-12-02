@@ -40,8 +40,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
   <div class="site-shell motion-ready">
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="El Cisne, inicio" @click="menuOpen = false">
-        <span class="brand-mark" aria-hidden="true">E</span>
-        <span class="brand-copy"><strong>EL CISNE</strong><small>PAPELERÍA · LIBRERÍA</small></span>
+        <img class="brand-logo" src="https://www.masvive.com/fotos/111/24256_elcisne-244.jpg" alt="Logotipo de Papelería El Cisne" />
       </a>
 
       <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Abrir menú" @click="menuOpen = !menuOpen">
@@ -143,12 +142,13 @@ onBeforeUnmount(() => revealObserver?.disconnect())
     </main>
 
     <footer class="site-footer">
-      <a class="brand brand-footer" href="#inicio"><span class="brand-mark">E</span><span class="brand-copy"><strong>EL CISNE</strong><small>PAPELERÍA · LIBRERÍA</small></span></a>
+      <a class="brand brand-footer" href="#inicio"><img class="brand-logo" src="https://www.masvive.com/fotos/111/24256_elcisne-244.jpg" alt="Logotipo de Papelería El Cisne" /></a>
       <span>LAS MATAS · MADRID</span>
-      <div class="social-preview" aria-label="Ejemplo visual de redes sociales">
-        <span class="social-preview-label">REDES SOCIALES · EJEMPLO</span>
+      <div class="social-preview" aria-label="Redes sociales">
         <span class="social-chip"><b class="social-instagram">◎</b> Instagram</span>
+        <span class="social-separator" aria-hidden="true">/</span>
         <span class="social-chip"><b class="social-facebook">f</b> Facebook</span>
+        <span class="social-separator" aria-hidden="true">/</span>
         <span class="social-chip"><b class="social-tiktok">♪</b> TikTok</span>
       </div>
       <a href="#inicio">VOLVER ARRIBA ↑</a>
