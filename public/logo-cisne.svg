@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-labelledby="title desc">
+<title id="title">Cisne sobre ondas azules</title><desc id="desc">Ilustración vectorial de un cisne blanco sobre ondas de agua azules.</desc>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#f7fcff"/><stop offset="1" stop-color="#cceaff"/></linearGradient>
+ <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#25b8ef"/><stop offset=".48" stop-color="#0875c8"/><stop offset="1" stop-color="#174b9b"/></linearGradient>
+ <linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#64d9f5"/><stop offset=".55" stop-color="#16a9e5"/><stop offset="1" stop-color="#0872bf"/></linearGradient>
+</defs>
+<!-- Swan body and neck -->
+<path d="M118 245 C158 252 195 239 229 213 C267 184 309 175 348 190 C382 203 404 231 424 257 C439 277 463 285 489 276 C522 264 534 226 521 194 C508 161 476 138 460 109 C445 81 453 49 478 31 C502 14 536 19 554 42 C571 64 569 92 553 111 C543 123 528 128 514 125 C527 144 548 164 565 185 C591 216 593 253 571 280 C548 309 507 319 464 307 C425 296 397 271 371 250 C344 228 319 220 292 230 C260 242 242 271 209 285 C176 299 140 287 118 265 Z" fill="url(#body)" stroke="#173f78" stroke-width="9" stroke-linejoin="round"/>
+<!-- Wing -->
+<path d="M165 247 C207 211 248 194 291 202 C323 208 348 228 369 250 C340 244 321 248 303 263 C335 260 354 273 369 291 C337 282 316 289 298 305 C273 292 252 290 231 300 C207 288 184 270 165 247Z" fill="#d8f0ff" stroke="#173f78" stroke-width="7" stroke-linejoin="round"/>
+<path d="M202 248 C236 226 267 220 296 228 M229 271 C257 254 283 251 310 259 M255 289 C278 276 301 276 326 285" fill="none" stroke="#8bcdf2" stroke-width="7" stroke-linecap="round"/>
+<!-- face -->
+<path d="M527 102 C539 91 551 92 560 100 C552 114 540 122 524 124Z" fill="#102d59"/>
+<circle cx="541" cy="91" r="5.5" fill="#102d59"/><circle cx="543" cy="89" r="1.8" fill="#fff"/>
+<path d="M550 111 C571 111 586 124 585 139 C583 152 567 158 550 151 L528 135Z" fill="#f28a22" stroke="#173f78" stroke-width="6" stroke-linejoin="round"/>
+<!-- water -->
+<path d="M34 304 C111 268 165 284 231 307 C302 331 361 330 427 305 C502 277 565 282 616 309 C550 300 508 321 448 341 C365 370 286 362 215 337 C142 312 87 293 34 304Z" fill="url(#wave)" stroke="#14549a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M24 339 C95 304 152 315 221 342 C300 372 369 376 444 347 C515 319 574 321 620 346 C554 338 510 358 448 377 C363 403 284 393 205 366 C130 341 78 326 24 339Z" fill="url(#wave2)" stroke="#0878bd" stroke-width="5" stroke-linejoin="round"/>
+<path d="M52 315 C121 293 169 309 224 329 M418 347 C490 319 545 314 591 329" fill="none" stroke="#8be8ff" stroke-width="5" stroke-linecap="round"/>
+</svg>
