@@ -11,6 +11,14 @@ const categories = [
   { number: '04', name: 'Impresión y copistería', detail: 'Fotocopias, escaneado e impresión de documentos', symbol: '▧' },
 ]
 
+const faqs = [
+  { question: '¿Dónde está Papelería El Cisne?', answer: 'Estamos en Plaza del Ferrocarril, 2, en Las Matas, Las Rozas de Madrid.' },
+  { question: '¿Hacéis fotocopias e impresión de documentos?', answer: 'Sí, ofrecemos fotocopias, escaneado e impresión. Para confirmar formatos, disponibilidad o detalles de un encargo, contacta con la tienda.' },
+  { question: '¿Podéis encuadernar o plastificar documentos?', answer: 'Sí, disponemos de servicios de encuadernación y plastificación. Consulta en tienda las opciones y precios.' },
+  { question: '¿Tenéis material escolar y artículos de oficina?', answer: 'En la papelería encontrarás material escolar y de oficina, escritura, libros, regalos y otros artículos. La disponibilidad puede variar.' },
+  { question: '¿Cómo puedo consultar un precio o un encargo?', answer: 'Puedes llamarnos por teléfono o escribirnos por correo electrónico y te informaremos.' },
+]
+
 const services = [
   { name: 'Fotocopias e impresión de documentos', detail: 'Copias, escaneado e impresión para documentos, trabajos y proyectos.' },
   { name: 'Encuadernación y plastificación', detail: 'Prepara, protege y presenta tus documentos y trabajos.' },
@@ -106,7 +114,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
         <div class="services-intro" data-reveal>
           <p class="eyebrow eyebrow-light">02 / UN POCO MÁS QUE PAPEL</p>
           <h2>¿Necesitas algo?<br /><em>Te ayudamos.</em></h2>
-          <p>También ofrecemos servicios de copistería en Las Matas: fotocopias, escaneado, impresión, encuadernación y plastificación. Consulta en tienda otros servicios disponibles.</p>
+          <p>¿Necesitas copias para clase, imprimir un documento, encuadernar un trabajo o plastificar un papel importante? En El Cisne te ayudamos con tus gestiones de copistería en Las Matas. Consulta en tienda las opciones y disponibilidad.</p>
           <a class="button button-light" href="#contacto">Ponte en contacto <span>↗</span></a>
         </div>
         <div class="service-list">
@@ -115,6 +123,20 @@ onBeforeUnmount(() => revealObserver?.disconnect())
             <div><h3>{{ service.name }}</h3><p>{{ service.detail }}</p></div>
             <span class="service-arrow">↗</span>
           </article>
+        </div>
+      </section>
+
+      <section id="preguntas" class="faq-section">
+        <div class="faq-heading" data-reveal>
+          <p class="eyebrow">03 / TE LO PONEMOS FÁCIL</p>
+          <h2>Preguntas <em>frecuentes.</em></h2>
+          <p>Algunas respuestas útiles antes de venir a la tienda.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details v-for="(faq, index) in faqs" :key="faq.question" class="faq-item">
+            <summary><span class="faq-number">0{{ index + 1 }}</span>{{ faq.question }}<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>{{ faq.answer }}</p>
+          </details>
         </div>
       </section>
 
@@ -135,8 +157,21 @@ onBeforeUnmount(() => revealObserver?.disconnect())
         </div>
         <div class="contact-details" data-reveal>
           <div><span class="detail-label">DÓNDE ESTAMOS</span><p>Papelería en Las Matas</p><small>Plaza del Ferrocarril, 2 · Las Matas, Las Rozas de Madrid · 28290</small></div>
-          <div><span class="detail-label">HORARIO Y CONTACTO</span><p>914 508 765 · 695 582 464</p><small>elcisne.lasmatas@gmail.com</small></div>
-          <a class="button button-dark contact-button" href="mailto:elcisne.lasmatas@gmail.com">Escríbenos <span>↗</span></a>
+          <div><span class="detail-label">LLÁMANOS O ESCRÍBENOS</span><p class="phone-links"><a href="tel:+34914508765">914 508 765</a><a href="tel:+34695582464">695 582 464</a></p><small><a href="mailto:elcisne.lasmatas@gmail.com">elcisne.lasmatas@gmail.com</a></small></div>
+          <div class="contact-actions">
+            <a class="button button-dark contact-button" href="tel:+34914508765">Llamar a la tienda <span>↗</span></a>
+            <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&origin=Estacion+de+Las+Matas%2C+Madrid&destination=Plaza+del+Ferrocarril+2%2C+Las+Matas%2C+Las+Rozas+de+Madrid%2C+Spain" target="_blank" rel="noopener noreferrer">Cómo llegar desde Renfe <span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="map-panel" data-reveal>
+          <div class="map-copy">
+            <span class="detail-label">VEN A VERNOS</span>
+            <h3>Estamos muy cerca de ti.</h3>
+            <p>Plaza del Ferrocarril, 2 · Las Matas</p>
+            <a href="https://www.google.com/maps/dir/?api=1&origin=Estacion+de+Las+Matas%2C+Madrid&destination=Plaza+del+Ferrocarril+2%2C+Las+Matas%2C+Las+Rozas+de+Madrid%2C+Spain" target="_blank" rel="noopener noreferrer">Ver ruta desde la estación de Las Matas ↗</a>
+          </div>
+          <iframe title="Mapa de ubicación de Papelería El Cisne en Las Matas" src="https://www.google.com/maps?q=Plaza%20del%20Ferrocarril%2C%202%2C%20Las%20Matas%2C%20Las%20Rozas%20de%20Madrid&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </section>
     </main>
