@@ -466,3 +466,41 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
   .hero-art:hover .sheet-back { translate: 5px -3px; }
   .hero-art:hover .pencil { rotate: 1.5deg; }
 }
+
+
+/* Preguntas frecuentes, contacto directo y mapa. */
+.faq-section { padding: 95px 12%; display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; background: #f3f7f8; }
+.faq-heading h2 { font-size: clamp(36px, 4vw, 52px); line-height: 1.12; margin: 0 0 16px; }
+.faq-heading h2 em { color: #d28e3e; font-style: normal; }
+.faq-heading > p:last-child { color: var(--muted); font-size: 12px; line-height: 1.8; max-width: 270px; }
+.faq-list { border-top: 1px solid #dce5e8; }
+.faq-item { border-bottom: 1px solid #dce5e8; }
+.faq-item summary { display: grid; grid-template-columns: 32px 1fr 20px; gap: 12px; align-items: center; padding: 20px 0; cursor: pointer; list-style: none; color: var(--ink); font-size: 13px; font-weight: 700; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-number { color: #b47a35; font-size: 9px; }
+.faq-plus { color: #b47a35; font-size: 20px; font-weight: 400; transition: transform .2s; }
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+.faq-item > p { padding: 0 30px 18px 44px; margin: 0; color: #697780; font-size: 12px; line-height: 1.8; }
+.phone-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.phone-links a, .contact-details small a { text-decoration: underline; text-decoration-color: #d8c39f; text-underline-offset: 3px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button-outline { border: 1px solid #b9cbd4; color: #47718e; border-radius: 5px; }
+.button-outline span { color: #d28e3e; }
+.map-panel { grid-column: 1 / -1; display: grid; grid-template-columns: .75fr 1.25fr; min-height: 270px; margin-top: 12px; background: #eef5f8; border: 1px solid #dce5e8; }
+.map-copy { padding: 30px; align-self: center; }
+.map-copy h3 { margin: 14px 0 8px; font-size: 22px; }
+.map-copy p { color: #697780; font-size: 12px; line-height: 1.7; }
+.map-copy a { color: #47718e; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.map-panel iframe { width: 100%; height: 100%; min-height: 270px; border: 0; }
+@media (max-width: 800px) {
+  .faq-section { grid-template-columns: 1fr; gap: 28px; padding: 75px 8%; }
+  .map-panel { grid-template-columns: 1fr; }
+  .map-panel iframe { min-height: 240px; }
+}
+@media (max-width: 640px) {
+  .faq-section { padding: 70px 7%; }
+  .faq-item summary { font-size: 12px; }
+  .map-copy { padding: 24px; }
+  .contact-actions { align-items: stretch; flex-direction: column; }
+  .contact-actions .button { justify-content: space-between; }
+}
