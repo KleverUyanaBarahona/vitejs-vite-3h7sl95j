@@ -1,7 +1,8 @@
 <script setup>
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const menuOpen = ref(false)
+let revealObserver
 
 const categories = [
   { number: '01', name: 'Material escolar', detail: 'Todo para aprender y descubrir', symbol: '✳' },
@@ -15,6 +16,24 @@ const services = [
   { name: 'Material para tus proyectos', detail: 'Encuentra los básicos para estudiar, crear y organizarte.' },
   { name: 'Atención cercana', detail: 'Te ayudamos a encontrar lo que necesitas.' },
 ]
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!('IntersectionObserver' in window)) return
+
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      }
+    })
+  }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' })
+
+  document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element))
+})
+
+onBeforeUnmount(() => revealObserver?.disconnect())
 </script>
 
 <template>
@@ -68,12 +87,12 @@ const services = [
       </section>
 
       <section id="productos" class="section products-section">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <div><p class="eyebrow">01 / QUÉ PUEDES ENCONTRAR</p><h2>Un mundo de <em>posibilidades.</em></h2></div>
           <p>Desde lo imprescindible para clase o trabajo hasta ese detalle que despierta una nueva idea.</p>
         </div>
         <div class="category-grid">
-          <article v-for="category in categories" :key="category.number" class="category-card">
+          <article v-for="(category, index) in categories" :key="category.number" class="category-card" data-reveal :style="{ '--reveal-delay': index * 90 + 'ms' }">
             <div class="category-symbol">{{ category.symbol }}</div>
             <div class="category-meta"><span>{{ category.number }}</span><span>EL CISNE</span></div>
             <h3>{{ category.name }}</h3>
@@ -81,18 +100,18 @@ const services = [
             <span class="card-arrow">↗</span>
           </article>
         </div>
-        <p class="section-footnote">Estas categorías son una primera propuesta y se ajustarán al catálogo real de la tienda.</p>
+        <p class="section-footnote" data-reveal>Estas categorías son una primera propuesta y se ajustarán al catálogo real de la tienda.</p>
       </section>
 
       <section id="servicios" class="services-section">
-        <div class="services-intro">
+        <div class="services-intro" data-reveal>
           <p class="eyebrow eyebrow-light">02 / UN POCO MÁS QUE PAPEL</p>
           <h2>Estamos aquí<br />para <em>ayudarte.</em></h2>
           <p>Queremos ponértelo fácil. Estos son algunos de los servicios que podemos destacar en la web cuando confirmemos los que ofrece la tienda.</p>
           <a class="button button-light" href="#contacto">Ponte en contacto <span>↗</span></a>
         </div>
         <div class="service-list">
-          <article v-for="(service, index) in services" :key="service.name" class="service-item">
+          <article v-for="(service, index) in services" :key="service.name" class="service-item" data-reveal :style="{ '--reveal-delay': index * 100 + 'ms' }">
             <span class="service-number">0{{ index + 1 }}</span>
             <div><h3>{{ service.name }}</h3><p>{{ service.detail }}</p></div>
             <span class="service-arrow">↗</span>
@@ -101,8 +120,8 @@ const services = [
       </section>
 
       <section id="nosotros" class="about-section">
-        <div class="about-mark">E<span>✳</span></div>
-        <div class="about-copy">
+        <div class="about-mark" data-reveal>E<span>✳</span></div>
+        <div class="about-copy" data-reveal>
           <p class="eyebrow">03 / DETRÁS DEL MOSTRADOR</p>
           <h2>El valor de lo<br /><em>cercano.</em></h2>
           <p>Una papelería de barrio es mucho más que un lugar donde comprar. Es ese sitio al que acudir cuando empieza el curso, cuando surge un proyecto o cuando necesitas una buena recomendación.</p>
@@ -111,11 +130,11 @@ const services = [
       </section>
 
       <section id="contacto" class="contact-section">
-        <div class="contact-heading">
+        <div class="contact-heading" data-reveal>
           <p class="eyebrow">04 / NOS VEMOS EN LA TIENDA</p>
           <h2>Tu próxima idea<br />empieza <em>aquí.</em></h2>
         </div>
-        <div class="contact-details">
+        <div class="contact-details" data-reveal>
           <div><span class="detail-label">DÓNDE ESTAMOS</span><p>Las Matas, Las Rozas de Madrid</p><small>La dirección exacta se añadirá tras confirmarla.</small></div>
           <div><span class="detail-label">HORARIO Y CONTACTO</span><p>Próximamente</p><small>Teléfono, horario y correo pendientes de confirmar.</small></div>
           <a class="button button-dark contact-button" href="mailto:">Escríbenos <span>↗</span></a>
