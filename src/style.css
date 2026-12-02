@@ -383,3 +383,28 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
   .brand-footer .brand-logo { width: 120px; height: 50px; }
   .about-mark { width: 205px; height: 170px; }
 }
+
+/* Elevación interactiva de la hoja en la portada. */
+@media (hover: hover) and (pointer: fine) {
+  .sheet-front {
+    z-index: 2;
+    transform: rotate(-7deg);
+    transition: transform 550ms cubic-bezier(.2,.8,.2,1), box-shadow 550ms ease;
+    will-change: transform;
+  }
+  .hero-art:hover .sheet-front {
+    transform: translate3d(-5px,-19px,0) rotate(-3deg) scale(1.045);
+    box-shadow: 0 34px 58px rgba(37,48,57,.22);
+  }
+  .hero-art:hover .sheet-back {
+    translate: 10px -5px;
+    transition: translate 650ms cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-art:hover .pencil {
+    rotate: 4deg;
+    transition: rotate 550ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-front, .sheet-back, .pencil { transition: none !important; }
+}
