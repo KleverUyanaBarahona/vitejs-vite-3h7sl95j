@@ -226,9 +226,8 @@ h1 em, h2 em { color: #9a835e; font-weight: 500; }
 
 
 /* Identidad más cercana: colores claros y movimiento amable, sin efecto de boutique. */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
 :root {
-  font-family: 'Nunito', 'DM Sans', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   color: #34414b;
   background: #fffdf8;
   --ink: #34414b;
@@ -238,7 +237,7 @@ h1 em, h2 em { color: #9a835e; font-weight: 500; }
   --gold: #e2a34f;
   --line: #e9e4da;
 }
-h1, h2, h3 { font-family: 'Nunito', 'DM Sans', sans-serif; letter-spacing: -.035em; font-weight: 800; }
+h1, h2, h3 { font-family: 'DM Sans', sans-serif; letter-spacing: -.035em; font-weight: 800; }
 h1 em, h2 em { color: #d28e3e; font-style: normal; }
 .hero { background: #eef5f8; }
 .services-section { background: #47718e; }
