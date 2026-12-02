@@ -145,6 +145,12 @@ onBeforeUnmount(() => revealObserver?.disconnect())
     <footer class="site-footer">
       <a class="brand brand-footer" href="#inicio"><span class="brand-mark">E</span><span class="brand-copy"><strong>EL CISNE</strong><small>PAPELERÍA · LIBRERÍA</small></span></a>
       <span>LAS MATAS · MADRID</span>
+      <div class="social-preview" aria-label="Ejemplo visual de redes sociales">
+        <span class="social-preview-label">REDES SOCIALES · EJEMPLO</span>
+        <span class="social-chip"><b class="social-instagram">◎</b> Instagram</span>
+        <span class="social-chip"><b class="social-facebook">f</b> Facebook</span>
+        <span class="social-chip"><b class="social-tiktok">♪</b> TikTok</span>
+      </div>
       <a href="#inicio">VOLVER ARRIBA ↑</a>
       <small>© {{ new Date().getFullYear() }} PAPELERÍA EL CISNE</small>
     </footer>
