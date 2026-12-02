@@ -353,3 +353,33 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
   .social-chip { padding: 7px 8px; font-size: 11px; }
   .social-chip b { width: 21px; height: 21px; font-size: 14px; }
 }
+
+
+/* Logotipo vectorial limpio del cisne y las ondas. */
+.brand-logo {
+  width: 150px;
+  height: 62px;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+}
+.brand-footer .brand-logo { width: 130px; height: 54px; }
+.about-mark {
+  width: 250px;
+  height: 210px;
+  border: 0;
+  border-radius: 0;
+  animation: none;
+}
+.about-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.about-mark span { display: none; }
+@media (max-width: 640px) {
+  .brand-logo { width: 138px; height: 56px; }
+  .brand-footer .brand-logo { width: 120px; height: 50px; }
+  .about-mark { width: 205px; height: 170px; }
+}
