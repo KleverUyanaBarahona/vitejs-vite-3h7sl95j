@@ -37,7 +37,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
 </script>
 
 <template>
-  <div class="site-shell">
+  <div class="site-shell motion-ready">
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="El Cisne, inicio" @click="menuOpen = false">
         <span class="brand-mark" aria-hidden="true">E</span>
