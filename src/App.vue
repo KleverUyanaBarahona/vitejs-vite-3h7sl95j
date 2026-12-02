@@ -40,7 +40,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
   <div class="site-shell motion-ready">
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="El Cisne, inicio" @click="menuOpen = false">
-        <img class="brand-logo" src="https://www.masvive.com/fotos/111/24256_elcisne-244.jpg" alt="Logotipo de Papelería El Cisne" />
+        <img class="brand-logo" src="/logo-cisne.svg" alt="Logotipo de Papelería El Cisne" />
       </a>
 
       <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Abrir menú" @click="menuOpen = !menuOpen">
@@ -119,7 +119,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
       </section>
 
       <section id="nosotros" class="about-section">
-        <div class="about-mark" data-reveal>E<span>✳</span></div>
+        <div class="about-mark" data-reveal><img src="/logo-cisne.svg" alt="Cisne sobre ondas azules" /></div>
         <div class="about-copy" data-reveal>
           <p class="eyebrow">03 / DETRÁS DEL MOSTRADOR</p>
           <h2>Una papelería<br /><em>de confianza.</em></h2>
@@ -142,7 +142,7 @@ onBeforeUnmount(() => revealObserver?.disconnect())
     </main>
 
     <footer class="site-footer">
-      <a class="brand brand-footer" href="#inicio"><img class="brand-logo" src="https://www.masvive.com/fotos/111/24256_elcisne-244.jpg" alt="Logotipo de Papelería El Cisne" /></a>
+      <a class="brand brand-footer" href="#inicio"><img class="brand-logo" src="/logo-cisne.svg" alt="Logotipo de Papelería El Cisne" /></a>
       <span>LAS MATAS · MADRID</span>
       <div class="social-preview" aria-label="Redes sociales">
         <span class="social-chip"><b class="social-instagram">◎</b> Instagram</span>
