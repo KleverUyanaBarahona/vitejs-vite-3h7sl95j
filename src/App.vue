@@ -2,7 +2,22 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const menuOpen = ref(false)
+const activeImage = ref(null)
 let revealObserver
+
+function openGalleryImage(photo) {
+  activeImage.value = photo
+  document.body.style.overflow = 'hidden'
+}
+
+function closeGalleryImage() {
+  activeImage.value = null
+  document.body.style.overflow = ''
+}
+
+function handleGalleryKeydown(event) {
+  if (event.key === 'Escape' && activeImage.value) closeGalleryImage()
+}
 
 
 const galleryImages = [
@@ -36,6 +51,7 @@ const services = [
 ]
 
 onMounted(() => {
+  window.addEventListener('keydown', handleGalleryKeydown)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (!('IntersectionObserver' in window)) return
 
@@ -51,7 +67,11 @@ onMounted(() => {
   document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element))
 })
 
-onBeforeUnmount(() => revealObserver?.disconnect())
+onBeforeUnmount(() => {
+  revealObserver?.disconnect()
+  window.removeEventListener('keydown', handleGalleryKeydown)
+  document.body.style.overflow = ''
+})
 </script>
 
 <template>
@@ -117,6 +137,12 @@ onBeforeUnmount(() => revealObserver?.disconnect())
             v-for="(photo, index) in galleryImages"
             :key="photo.number"
             class="photo-gallery-card"
+            role="button"
+            tabindex="0"
+            :aria-label="`Ampliar imagen ${photo.number}`"
+            @click="openGalleryImage(photo)"
+            @keydown.enter.prevent="openGalleryImage(photo)"
+            @keydown.space.prevent="openGalleryImage(photo)"
             :class="{ 'photo-gallery-card-featured': index === 0 }"
             data-reveal
             :style="{ '--reveal-delay': index * 75 + 'ms' }"
@@ -126,6 +152,27 @@ onBeforeUnmount(() => revealObserver?.disconnect())
           </figure>
         </div>
       </section>
+
+      <Transition name="lightbox">
+        <div
+          v-if="activeImage"
+          class="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Imagen ampliada"
+          @click.self="closeGalleryImage"
+        >
+          <button class="lightbox-close" type="button" aria-label="Cerrar imagen ampliada" @click="closeGalleryImage">
+            <span aria-hidden="true">×</span>
+            <span class="lightbox-close-label">VOLVER</span>
+          </button>
+          <figure class="lightbox-figure">
+            <img :src="activeImage.src" :alt="`Imagen ampliada de Papelería El Cisne, ${activeImage.number}`" />
+            <figcaption><span>PAPELERÍA EL CISNE</span><span>{{ activeImage.number }} / 06</span></figcaption>
+          </figure>
+          <p class="lightbox-hint">Pulsa fuera de la imagen o ESC para volver a la página</p>
+        </div>
+      </Transition>
 
       <section id="productos" class="section products-section">
         <div class="section-heading" data-reveal>
