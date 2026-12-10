@@ -4,6 +4,16 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const menuOpen = ref(false)
 let revealObserver
 
+
+const galleryImages = [
+  { src: '/images/Gemini_Generated_Image_l536awl536awl536.jpeg', number: '01' },
+  { src: '/images/Gemini_Generated_Image_l536awl536awl536%20(1).jpeg', number: '02' },
+  { src: '/images/Gemini_Generated_Image_l536awl536awl536%20(2).jpeg', number: '03' },
+  { src: '/images/Gemini_Generated_Image_l536awl536awl536%20(3).jpeg', number: '04' },
+  { src: '/images/Gemini_Generated_Image_l536awl536awl536%20(4).jpeg', number: '05' },
+  { src: '/images/Gemini_Generated_Image_l536awl536awl536%20(5).jpeg', number: '06' },
+]
+
 const categories = [
   { number: '01', name: 'Material escolar', detail: 'Cuadernos, mochilas, lápices y material para el colegio', symbol: '✎' },
   { number: '02', name: 'Oficina y escritura', detail: 'Bolígrafos, papel y artículos para el trabajo diario', symbol: '▤' },
@@ -91,6 +101,30 @@ onBeforeUnmount(() => revealObserver?.disconnect())
           <span class="floating-star star-a">✳</span><span class="floating-star star-b">✧</span>
         </div>
         <div class="hero-bottom"><span>LAS MATAS · MADRID</span><span>UN UNIVERSO DE PAPEL <b>↓</b></span></div>
+      </section>
+
+
+      <section class="photo-gallery-section" aria-labelledby="gallery-title">
+        <div class="photo-gallery-heading" data-reveal>
+          <div>
+            <p class="eyebrow">UN VISTAZO A EL CISNE</p>
+            <h2 id="gallery-title">Un lugar para tus <em>ideas.</em></h2>
+          </div>
+          <p>Pequeños detalles, inspiración y todo un mundo de posibilidades para el día a día.</p>
+        </div>
+        <div class="photo-gallery-grid">
+          <figure
+            v-for="(photo, index) in galleryImages"
+            :key="photo.number"
+            class="photo-gallery-card"
+            :class="{ 'photo-gallery-card-featured': index === 0 }"
+            data-reveal
+            :style="{ '--reveal-delay': index * 75 + 'ms' }"
+          >
+            <img :src="photo.src" :alt="`Imagen de inspiración de Papelería El Cisne, ${photo.number}`" loading="lazy" decoding="async" />
+            <figcaption><span>EL CISNE</span><span>{{ photo.number }}</span></figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="productos" class="section products-section">
