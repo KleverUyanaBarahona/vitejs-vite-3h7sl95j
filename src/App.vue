@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
       <section id="nosotros" class="about-section">
         <div class="about-mark" data-reveal><img src="/logo-cisne-nuevo.webp" alt="Cisne sobre ondas azules" /></div>
         <div class="about-copy" data-reveal>
-          <p class="eyebrow">03 / DETRÁS DEL MOSTRADOR</p>
+          <p class="eyebrow">04 / DETRÁS DEL MOSTRADOR</p>
           <h2>Tu papelería<br /><em>en Las Matas.</em></h2>
           <p>Papelería El Cisne es un comercio local de Las Matas, en Las Rozas de Madrid. Aquí encontrarás material escolar y de oficina, artículos de escritura, libros, juguetes, regalos y servicios de copistería para tus documentos y proyectos.</p>
           <p class="about-small">Ven a visitarnos. ¡Estaremos encantados de atenderte!</p>
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
 
       <section id="contacto" class="contact-section">
         <div class="contact-heading" data-reveal>
-          <p class="eyebrow">04 / NOS VEMOS EN LA TIENDA</p>
+          <p class="eyebrow">05 / NOS VEMOS EN LA TIENDA</p>
           <h2>Tu próxima idea<br />empieza <em>aquí.</em></h2>
         </div>
         <div class="contact-details" data-reveal>
