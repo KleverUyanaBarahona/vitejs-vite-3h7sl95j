@@ -91,6 +91,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="site-shell motion-ready" @pointerdown="createSwanRipple">
+    <span v-for="ripple in swanRipples" :key="ripple.id" class="swan-click-ripple" :style="{ left: `${ripple.x}px`, top: `${ripple.y}px` }" @animationend="removeSwanRipple(ripple.id)" aria-hidden="true"></span>
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="El Cisne, inicio" @click="menuOpen = false">
         <img class="brand-logo" src="/images/logo-cisne.svg" alt="Logotipo de Papelería El Cisne" />
@@ -237,7 +238,7 @@ onBeforeUnmount(() => {
       </section>
 
       <section id="nosotros" class="about-section">
-        <div class="about-mark" data-reveal aria-label="Cisne de Papelería El Cisne"><img src="/images/logo-cisne.svg" alt="Cisne sobre ondas azules" /><span v-for="ripple in swanRipples" :key="ripple.id" class="swan-click-ripple" :style="{ left: `${ripple.x}px`, top: `${ripple.y}px` }" @animationend="removeSwanRipple(ripple.id)" aria-hidden="true"></span></div>
+        <div class="about-mark" data-reveal aria-label="Cisne de Papelería El Cisne"><img src="/images/logo-cisne.svg" alt="Cisne sobre ondas azules" /></div>
         <div class="about-copy" data-reveal>
           <p class="eyebrow">04 / DETRÁS DEL MOSTRADOR</p>
           <h2>Tu papelería<br /><em>en Las Matas.</em></h2>
