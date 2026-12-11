@@ -775,36 +775,55 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
 }
 
 
-/* Ondas discretas al tocar el cisne: decorativas y sin bloquear la interacción. */
-.about-mark { cursor: pointer; }
-.swan-click-ripple {
-  position: absolute;
-  z-index: 2;
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid rgba(44, 150, 211, .72);
-  border-radius: 50%;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(.25);
-  animation: swan-water-ripple 850ms cubic-bezier(.12,.62,.28,1) forwards;
-  box-shadow: 0 0 0 5px rgba(44, 150, 211, .13), 0 0 0 11px rgba(44, 150, 211, .07);
+/* Efecto de ondas de agua al pulsar el logotipo. */
+.about-mark {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-@keyframes swan-water-ripple {
+.about-mark .swan-click-ripple {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  border: 2px solid rgba(44, 150, 211, .82);
+  border-radius: 50%;
+  background: rgba(44, 150, 211, .08);
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.15);
+  opacity: 0;
+  animation: swan-water-drop 760ms ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes swan-water-drop {
   0% {
-    opacity: .8;
-    transform: translate(-50%, -50%) scale(.25);
-    box-shadow: 0 0 0 2px rgba(44, 150, 211, .22), 0 0 0 5px rgba(44, 150, 211, .12);
+    opacity: .9;
+    transform: translate(-50%, -50%) scale(.15);
+    box-shadow: 0 0 0 0 rgba(44, 150, 211, .22);
   }
-  65% {
-    opacity: .42;
-    box-shadow: 0 0 0 12px rgba(44, 150, 211, .10), 0 0 0 25px rgba(44, 150, 211, .045);
+  35% {
+    opacity: .7;
+    transform: translate(-50%, -50%) scale(2.2);
+    box-shadow: 0 0 0 5px rgba(44, 150, 211, .10);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(7.5);
-    box-shadow: 0 0 0 18px rgba(44, 150, 211, 0), 0 0 0 34px rgba(44, 150, 211, 0);
+    transform: translate(-50%, -50%) scale(5.5);
+    box-shadow: 0 0 0 15px rgba(44, 150, 211, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .swan-click-ripple { animation: none !important; display: none; }
+  .about-mark .swan-click-ripple { animation: none !important; display: none !important; }
 }
