@@ -775,51 +775,40 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
 }
 
 
-/* Ondas de agua globales: nacen donde se pulsa, sin bloquear controles. */
-.site-shell { position: relative; }
-.site-shell .swan-click-ripple {
+/* Efecto de gota: el elemento se inserta directamente en body desde JavaScript. */
+.page-water-ripple {
   position: fixed;
-  z-index: 9999;
+  z-index: 2147483647;
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
   margin: 0;
   padding: 0;
-  border: 1.5px solid rgba(44, 150, 211, .78);
+  box-sizing: border-box;
+  border: 1.5px solid rgba(44, 150, 211, .8);
   border-radius: 50%;
-  background: rgba(44, 150, 211, .06);
-  color: transparent;
-  font-size: 0;
-  line-height: 0;
+  background: rgba(44, 150, 211, .07);
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(.18);
-  opacity: 0;
-  animation: page-water-ripple 720ms cubic-bezier(.15,.65,.3,1) forwards;
-  will-change: transform, opacity;
+  transform: translate(-50%, -50%) scale(.2);
+  animation: page-water-ripple-animation 680ms ease-out forwards;
 }
-@keyframes page-water-ripple {
+@keyframes page-water-ripple-animation {
   0% {
-    opacity: .82;
-    transform: translate(-50%, -50%) scale(.18);
-    box-shadow: 0 0 0 0 rgba(44, 150, 211, .22), 0 0 0 0 rgba(44, 150, 211, .10);
+    opacity: .9;
+    transform: translate(-50%, -50%) scale(.2);
+    box-shadow: 0 0 0 0 rgba(44, 150, 211, .22);
   }
   45% {
-    opacity: .48;
-    transform: translate(-50%, -50%) scale(2.7);
-    box-shadow: 0 0 0 5px rgba(44, 150, 211, .10), 0 0 0 11px rgba(44, 150, 211, .05);
+    opacity: .55;
+    transform: translate(-50%, -50%) scale(2.8);
+    box-shadow: 0 0 0 6px rgba(44, 150, 211, .11);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(5.2);
-    box-shadow: 0 0 0 13px rgba(44, 150, 211, 0), 0 0 0 22px rgba(44, 150, 211, 0);
+    transform: translate(-50%, -50%) scale(5.5);
+    box-shadow: 0 0 0 15px rgba(44, 150, 211, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-shell .swan-click-ripple {
-    animation: page-water-ripple-reduced 180ms ease-out forwards;
-  }
-  @keyframes page-water-ripple-reduced {
-    from { opacity: .5; }
-    to { opacity: 0; }
-  }
+  .page-water-ripple { animation-duration: 250ms; }
 }
