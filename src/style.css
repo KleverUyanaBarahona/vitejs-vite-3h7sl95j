@@ -715,3 +715,61 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
   .lightbox-enter-active .lightbox-figure, .lightbox-leave-active .lightbox-figure { transition: none !important; }
   .photo-gallery-card { transition: none !important; }
 }
+
+
+/* Sección 04: dar más presencia al cisne con un movimiento suave. */
+.about-section {
+  grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr);
+  gap: 8%;
+  padding-left: 14%;
+  padding-right: 14%;
+}
+.about-mark {
+  width: min(100%, 330px);
+  height: 290px;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+}
+.about-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 55%;
+  filter: drop-shadow(0 12px 13px rgba(48, 91, 112, .10));
+  animation: swan-gentle-float 6.8s ease-in-out infinite;
+  transition: filter 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1);
+}
+@keyframes swan-gentle-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-.35deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(.45deg); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-mark:hover img {
+    transform: translateY(-4px) scale(1.035);
+    filter: drop-shadow(0 18px 17px rgba(48, 91, 112, .16));
+  }
+}
+@media (max-width: 800px) {
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .about-mark {
+    width: min(100%, 285px);
+    height: 245px;
+  }
+}
+@media (max-width: 640px) {
+  .about-mark {
+    width: min(100%, 250px);
+    height: 215px;
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-mark img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
