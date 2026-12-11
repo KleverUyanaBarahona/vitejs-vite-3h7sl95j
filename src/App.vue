@@ -3,8 +3,6 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const menuOpen = ref(false)
 const activeImage = ref(null)
-const swanRipples = ref([])
-let swanRippleId = 0
 let revealObserver
 
 function openGalleryImage(photo) {
@@ -18,16 +16,15 @@ function closeGalleryImage() {
 }
 
 function createSwanRipple(event) {
-  const ripple = {
-    id: ++swanRippleId,
-    x: event.clientX,
-    y: event.clientY,
-  }
-  swanRipples.value.push(ripple)
-}
+  if (event.button !== 0) return
 
-function removeSwanRipple(id) {
-  swanRipples.value = swanRipples.value.filter((ripple) => ripple.id !== id)
+  const ripple = document.createElement('span')
+  ripple.className = 'page-water-ripple'
+  ripple.style.left = `${event.clientX}px`
+  ripple.style.top = `${event.clientY}px`
+  document.body.appendChild(ripple)
+
+  ripple.addEventListener('animationend', () => ripple.remove(), { once: true })
 }
 
 function handleGalleryKeydown(event) {
@@ -67,6 +64,7 @@ const services = [
 
 onMounted(() => {
   window.addEventListener('keydown', handleGalleryKeydown)
+  document.addEventListener('pointerdown', createSwanRipple, true)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (!('IntersectionObserver' in window)) return
 
@@ -85,13 +83,13 @@ onMounted(() => {
 onBeforeUnmount(() => {
   revealObserver?.disconnect()
   window.removeEventListener('keydown', handleGalleryKeydown)
+  document.removeEventListener('pointerdown', createSwanRipple, true)
   document.body.style.overflow = ''
 })
 </script>
 
 <template>
-  <div class="site-shell motion-ready" @pointerdown="createSwanRipple">
-    <span v-for="ripple in swanRipples" :key="ripple.id" class="swan-click-ripple" :style="{ left: `${ripple.x}px`, top: `${ripple.y}px` }" @animationend="removeSwanRipple(ripple.id)" aria-hidden="true"></span>
+  <div class="site-shell motion-ready">
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="El Cisne, inicio" @click="menuOpen = false">
         <img class="brand-logo" src="/images/logo-cisne.svg" alt="Logotipo de Papelería El Cisne" />
