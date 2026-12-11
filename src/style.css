@@ -775,55 +775,51 @@ h1 em, h2 em { color: #d28e3e; font-style: normal; }
 }
 
 
-/* Efecto de ondas de agua al pulsar el logotipo. */
-.about-mark {
-  position: relative;
-  isolation: isolate;
-  overflow: visible;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.about-mark .swan-click-ripple {
-  position: absolute;
-  z-index: 5;
+/* Ondas de agua globales: nacen donde se pulsa, sin bloquear controles. */
+.site-shell { position: relative; }
+.site-shell .swan-click-ripple {
+  position: fixed;
+  z-index: 9999;
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   margin: 0;
   padding: 0;
-  top: auto;
-  right: auto;
-  bottom: auto;
-  left: auto;
-  border: 2px solid rgba(44, 150, 211, .82);
+  border: 1.5px solid rgba(44, 150, 211, .78);
   border-radius: 50%;
-  background: rgba(44, 150, 211, .08);
+  background: rgba(44, 150, 211, .06);
   color: transparent;
   font-size: 0;
   line-height: 0;
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(.15);
+  transform: translate(-50%, -50%) scale(.18);
   opacity: 0;
-  animation: swan-water-drop 760ms ease-out forwards;
+  animation: page-water-ripple 720ms cubic-bezier(.15,.65,.3,1) forwards;
   will-change: transform, opacity;
 }
-@keyframes swan-water-drop {
+@keyframes page-water-ripple {
   0% {
-    opacity: .9;
-    transform: translate(-50%, -50%) scale(.15);
-    box-shadow: 0 0 0 0 rgba(44, 150, 211, .22);
+    opacity: .82;
+    transform: translate(-50%, -50%) scale(.18);
+    box-shadow: 0 0 0 0 rgba(44, 150, 211, .22), 0 0 0 0 rgba(44, 150, 211, .10);
   }
-  35% {
-    opacity: .7;
-    transform: translate(-50%, -50%) scale(2.2);
-    box-shadow: 0 0 0 5px rgba(44, 150, 211, .10);
+  45% {
+    opacity: .48;
+    transform: translate(-50%, -50%) scale(2.7);
+    box-shadow: 0 0 0 5px rgba(44, 150, 211, .10), 0 0 0 11px rgba(44, 150, 211, .05);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(5.5);
-    box-shadow: 0 0 0 15px rgba(44, 150, 211, 0);
+    transform: translate(-50%, -50%) scale(5.2);
+    box-shadow: 0 0 0 13px rgba(44, 150, 211, 0), 0 0 0 22px rgba(44, 150, 211, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-mark .swan-click-ripple { animation: none !important; display: none !important; }
+  .site-shell .swan-click-ripple {
+    animation: page-water-ripple-reduced 180ms ease-out forwards;
+  }
+  @keyframes page-water-ripple-reduced {
+    from { opacity: .5; }
+    to { opacity: 0; }
+  }
 }
