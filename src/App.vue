@@ -3,6 +3,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const menuOpen = ref(false)
 const activeImage = ref(null)
+const swanRipples = ref([])
+let swanRippleId = 0
 let revealObserver
 
 function openGalleryImage(photo) {
@@ -13,6 +15,20 @@ function openGalleryImage(photo) {
 function closeGalleryImage() {
   activeImage.value = null
   document.body.style.overflow = ''
+}
+
+function createSwanRipple(event) {
+  const bounds = event.currentTarget.getBoundingClientRect()
+  const ripple = {
+    id: ++swanRippleId,
+    x: event.clientX - bounds.left,
+    y: event.clientY - bounds.top,
+  }
+  swanRipples.value.push(ripple)
+}
+
+function removeSwanRipple(id) {
+  swanRipples.value = swanRipples.value.filter((ripple) => ripple.id !== id)
 }
 
 function handleGalleryKeydown(event) {
@@ -222,7 +238,7 @@ onBeforeUnmount(() => {
       </section>
 
       <section id="nosotros" class="about-section">
-        <div class="about-mark" data-reveal><img src="/images/logo-cisne.svg" alt="Cisne sobre ondas azules" /></div>
+        <div class="about-mark" data-reveal @click="createSwanRipple" aria-label="Cisne de Papelería El Cisne"><img src="/images/logo-cisne.svg" alt="Cisne sobre ondas azules" /><span v-for="ripple in swanRipples" :key="ripple.id" class="swan-click-ripple" :style="{ left: `${ripple.x}px`, top: `${ripple.y}px` }" @animationend="removeSwanRipple(ripple.id)" aria-hidden="true"></span></div>
         <div class="about-copy" data-reveal>
           <p class="eyebrow">04 / DETRÁS DEL MOSTRADOR</p>
           <h2>Tu papelería<br /><em>en Las Matas.</em></h2>
